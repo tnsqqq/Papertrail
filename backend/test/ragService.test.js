@@ -34,7 +34,7 @@ test('keeps specific fallback answers to at most two relevant sentences', async 
   assert.equal(result.answer, 'The story takes place in a small village in England.');
 });
 
-test('provides five or six relevant lines for fallback summaries', async () => {
+test('limits fallback summaries to five relevant lines', async () => {
   const result = await generateRAGAnswer({
     query: 'Summarize the key points.',
     retrievedChunks: [{
@@ -44,11 +44,11 @@ test('provides five or six relevant lines for fallback summaries', async () => {
     }],
   });
 
-  assert.ok(result.answer.split('\n').length >= 5 && result.answer.split('\n').length <= 6);
+  assert.equal(result.answer.split('\n').length, 5);
   assert.ok(result.answer.split('\n').every((line) => line.startsWith('- ')));
 });
 
-test('gives broader conceptual questions more than a one-line answer', async () => {
+test('keeps broader conceptual fallback answers within three sentences', async () => {
   const result = await generateRAGAnswer({
     query: 'What are human behaviors?',
     retrievedChunks: [{
@@ -58,7 +58,8 @@ test('gives broader conceptual questions more than a one-line answer', async () 
     }],
   });
 
-  assert.ok(result.answer.split(/(?<=[.!?])\s+/).length >= 3);
+  const sentenceCount = result.answer.split(/(?<=[.!?])\s+/).length;
+  assert.ok(sentenceCount >= 1 && sentenceCount <= 3);
 });
 
 const bookAnswerCases = [
@@ -99,7 +100,7 @@ for (const evaluationCase of bookAnswerCases) {
   });
 }
 
-test('book QA: summary includes key introduction points in five or six lines', async () => {
+test('book QA: summary includes key introduction points in five lines', async () => {
   const result = await generateRAGAnswer({
     query: 'Summarize the main ideas.',
     retrievedChunks: [{
@@ -117,7 +118,7 @@ test('book QA: summary includes key introduction points in five or six lines', a
   });
 
   const lines = result.answer.split('\n');
-  assert.ok(lines.length >= 5 && lines.length <= 6);
+  assert.equal(lines.length, 5);
   assert.ok(lines.every((line) => line.startsWith('- ')));
   assert.match(result.answer, /therapeutic or curative agency/i);
   assert.match(result.answer, /cultural study/i);

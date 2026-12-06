@@ -8,7 +8,7 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "chroma": "python -c \"import sys; from chromadb.cli.cli import app; sys.argv=['chroma', 'run', '--path', './chroma_data', '--port', '8000']; app()\"",
-    "test": "node --test test/localDocumentStore.test.js test/localAccess.test.js test/chunkingService.test.js test/ragService.test.js test/retrievalService.test.js test/pdfService.test.js",
+    "test": "node --test test/localDocumentStore.test.js test/localAccess.test.js test/chunkingService.test.js test/ragService.test.js test/retrievalService.test.js test/pdfService.test.js test/workerAnswer.test.js",
     "test:integration": "node test-rag.js"
   },
   "dependencies": {
