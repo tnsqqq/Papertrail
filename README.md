@@ -6,8 +6,7 @@ The public demo has no login or sign-up. It uses Cloudflare Pages, Cloudflare Wo
 
 ## Live deployment
 
-- Portfolio: https://papertrail-e2c.pages.dev
-- API: https://papertrail-api.tnsqqqbaliyan.workers.dev
+- https://papertrail-e2c.pages.dev
 
 ## Run locally
 
@@ -52,14 +51,6 @@ See [DEPLOYMENT.md](./DEPLOYMENT.md) for Cloudflare Pages, Workers, KV, Neon, an
 - `POST /api/documents/upload`
 - `DELETE /api/documents/:id`
 - `POST /api/query`
-
-## Tests
-
-```powershell
-cd backend
-npm test
-```
-
 ```powershell
 npm run build
 ```
